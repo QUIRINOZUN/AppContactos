@@ -3,6 +3,7 @@ package com.example.practicafinal_contactos
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.card.MaterialCardView
 
@@ -11,6 +12,7 @@ class MenuActivity : AppCompatActivity() {
     private lateinit var cardRegistro: MaterialCardView
     private lateinit var cardVerContactos: MaterialCardView
     private lateinit var btnCerrarSesion: Button
+    private lateinit var tvUsuario: TextView // AÑADIR ESTA LÍNEA
     private lateinit var usuario: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,12 +21,16 @@ class MenuActivity : AppCompatActivity() {
 
         usuario = intent.getStringExtra("usuario") ?: ""
 
-        // Inicializar vistas correctamente según el layout
+
         cardRegistro = findViewById(R.id.cardRegistro)
         cardVerContactos = findViewById(R.id.cardVerContactos)
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion)
+        tvUsuario = findViewById(R.id.tvUsuario)
 
-        // Configurar click listeners para las cards
+
+        tvUsuario.text = usuario //
+
+
         cardRegistro.setOnClickListener {
             val intent = Intent(this, RegistroContactoActivity::class.java)
             intent.putExtra("usuario", usuario)
@@ -47,3 +53,4 @@ class MenuActivity : AppCompatActivity() {
         }
     }
 }
+

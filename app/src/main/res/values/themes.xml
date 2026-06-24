@@ -1,10 +1,23 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.PracticaFinalContactos" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary_color</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent_color</item>
-        <item name="android:statusBarColor">@color/primary_dark</item>
+    <!-- Dark, no action bar theme using custom palette -->
+    <style name="Base.Theme.PracticaFinalContactos" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Core colors -->
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorOnPrimary">@color/color_on_primary</item>
+        <item name="colorSecondary">@color/color_secondary</item>
+        <item name="colorOnSecondary">@color/color_on_secondary</item>
+
+        <!-- Surfaces / background -->
+        <item name="android:windowBackground">@color/color_background</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_on_surface</item>
+        <item name="android:statusBarColor">@color/color_background</item>
+        <item name="android:navigationBarColor">@color/color_background</item>
+
+        <!-- Buttons / widgets default tint -->
+        <item name="android:colorAccent">@color/color_primary</item>
+        <item name="android:colorControlHighlight">@color/ripple_surface</item>
+        <item name="android:textColor">@color/color_on_surface</item>
     </style>
 
     <style name="Theme.PracticaFinalContactos" parent="Base.Theme.PracticaFinalContactos" />

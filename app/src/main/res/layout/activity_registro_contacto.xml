@@ -3,206 +3,124 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color"
+    android:background="@color/color_background"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="24dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="32dp">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_add_contact"
-                android:tint="@color/primary_color"
-                android:layout_marginEnd="12dp" />
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_add"
+                app:tint="@color/color_primary"
+                android:layout_marginEnd="16dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Registro de Contacto"
-                android:textSize="20sp"
+                android:text="Nuevo Contacto"
+                android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="@color/text_primary" />
+                android:textColor="@color/color_on_surface" />
 
         </LinearLayout>
 
-        <!-- Sección de foto -->
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            android:layout_marginBottom="24dp">
+            android:orientation="horizontal"
+            android:paddingVertical="24dp"
+            android:gravity="center_vertical|center_horizontal"
+            android:layout_marginBottom="32dp"> <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/ivFoto"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@drawable/ic_user"
+            app:civ_border_width="3dp"
+            app:civ_border_color="@color/color_primary"
+            android:layout_marginEnd="16dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="Foto del contacto" />
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp"
-                android:gravity="center">
-
-                <de.hdodenhof.circleimageview.CircleImageView
-                    android:id="@+id/ivFoto"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:src="@drawable/ic_default_contact"
-                    app:civ_border_width="2dp"
-                    app:civ_border_color="@color/primary_color"
-                    android:layout_marginBottom="16dp"
-                    android:scaleType="centerCrop"
-                    android:contentDescription="@string/contact_photo" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Foto del Contacto"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
-                    android:layout_marginBottom="12dp" />
+                android:gravity="center_horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSeleccionarFoto"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Seleccionar Foto"
+                    android:text="Subir Foto"
                     android:textSize="14sp"
-                    app:cornerRadius="8dp"
-                    app:icon="@drawable/ic_camera"
+                    app:cornerRadius="24dp"
+                    app:icon="@drawable/ic_add"
                     app:iconGravity="textStart"
-                    app:iconPadding="4dp" />
+                    app:iconPadding="8dp"
+                    app:backgroundTint="@color/color_primary"
+                    app:iconTint="@android:color/white" />
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Formulario de datos -->
+        </LinearLayout>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            android:layout_marginBottom="24dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/color_surface"
+            android:layout_marginBottom="32dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="24dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Información del Contacto"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/primary_color"
-                    android:layout_marginBottom="16dp" />
 
-                <!-- Campo Código (solo lectura) -->
+
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilCodigo"
+                    android:id="@+id/tilNombre"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="20dp"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:startIconDrawable="@drawable/ic_code"
-                    app:boxStrokeColor="@color/primary_color"
-                    app:helperText="Generado automáticamente">
+                    app:startIconDrawable="@drawable/ic_user"
+                    app:startIconTint="@color/color_primary"
+                    app:boxStrokeColor="@color/color_primary"
+                    app:helperText="* Obligatorio">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etCodigo"
+                        android:id="@+id/etNombre"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Código (Auto)"
-                        android:inputType="number"
-                        android:maxLines="1"
-                        android:enabled="false" />
+                        android:hint="Nombre Completo"
+                        android:inputType="textPersonName"
+                        android:maxLines="1" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Campo Nombre con botón de búsqueda -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="12dp">
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilNombre"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="8dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        app:startIconDrawable="@drawable/ic_person"
-                        app:boxStrokeColor="@color/primary_color"
-                        app:helperText="* Obligatorio">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etNombre"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="Nombre"
-                            android:inputType="textPersonName"
-                            android:maxLines="1" />
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnBuscar"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Buscar"
-                        android:textSize="12sp"
-                        app:cornerRadius="8dp"
-                        app:iconGravity="textStart"
-                        android:minWidth="0dp"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp" />
-
-                </LinearLayout>
-
-                <!-- Campo Dirección -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilDireccion"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:startIconDrawable="@drawable/ic_address"
-                    app:boxStrokeColor="@color/primary_color"
-                    app:endIconMode="clear_text">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etDireccion"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="Dirección"
-                        android:inputType="textPostalAddress"
-                        android:maxLines="3" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Campo Teléfono -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilTelefono"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="20dp"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     app:startIconDrawable="@drawable/ic_phone"
-                    app:boxStrokeColor="@color/primary_color"
+                    app:startIconTint="@color/color_primary"
+                    app:boxStrokeColor="@color/color_primary"
                     app:endIconMode="clear_text"
                     app:helperText="* Obligatorio">
 
@@ -210,20 +128,21 @@
                         android:id="@+id/etTelefono"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Teléfono"
+                        android:hint="Número de Teléfono"
                         android:inputType="phone"
                         android:maxLines="1" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Campo Correo -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilCorreo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     app:startIconDrawable="@drawable/ic_email"
-                    app:boxStrokeColor="@color/primary_color"
+                    app:startIconTint="@color/color_primary"
+                    app:boxStrokeColor="@color/color_primary"
                     app:endIconMode="clear_text">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -236,102 +155,41 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilDireccion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:startIconDrawable="@drawable/ic_address_small"
+                    app:startIconTint="@color/color_primary"
+                    app:boxStrokeColor="@color/color_primary"
+                    app:endIconMode="clear_text">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDireccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Dirección (Opcional)"
+                        android:inputType="textPostalAddress"
+                        android:maxLines="3" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Botones de acción -->
-        <LinearLayout
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuardar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="16dp">
+            android:layout_height="56dp"
+            android:text="Agregar"
+            android:textSize="16sp"
+            app:cornerRadius="28dp"
+            app:backgroundTint="@color/color_primary"
 
-            <!-- Fila 1: Guardar y Actualizar -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGuardar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Guardar"
-                    android:textSize="14sp"
-                    android:layout_marginEnd="4dp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/success_color"
-                    app:icon="@drawable/ic_save"
-                    app:iconGravity="textStart"
-                    style="@style/Widget.MaterialComponents.Button" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnActualizar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Actualizar"
-                    android:textSize="14sp"
-                    android:layout_marginStart="4dp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/warning_color"
-                    app:icon="@drawable/ic_update"
-                    app:iconGravity="textStart"
-                    style="@style/Widget.MaterialComponents.Button" />
-
-            </LinearLayout>
-
-            <!-- Fila 2: Eliminar y Limpiar -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnEliminar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Eliminar"
-                    android:textSize="14sp"
-                    android:layout_marginEnd="4dp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/error_color"
-                    app:icon="@drawable/ic_delete"
-                    app:iconGravity="textStart"
-                    style="@style/Widget.MaterialComponents.Button" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLimpiar"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Limpiar"
-                    android:textSize="14sp"
-                    android:layout_marginStart="4dp"
-                    app:cornerRadius="8dp"
-                    app:backgroundTint="@color/secondary_color"
-                    app:icon="@drawable/ic_clear"
-                    app:iconGravity="textStart"
-                    style="@style/Widget.MaterialComponents.Button" />
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- Información -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="* Para actualizar o eliminar, busque primero el contacto por nombre"
-            android:textSize="12sp"
-            android:textColor="@color/text_secondary"
-            android:layout_gravity="center"
-            android:layout_marginTop="8dp"
-            android:gravity="center" />
+            app:iconGravity="textStart"
+            app:iconTint="@android:color/white" />
 
     </LinearLayout>
 

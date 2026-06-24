@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Color del cursor: Verde Oscuro Profundo (#14422D) -->
+    <solid android:color="#14422D" />
+    <!-- Ancho de la línea del cursor -->
+    <size android:width="2dp" />
+</shape>

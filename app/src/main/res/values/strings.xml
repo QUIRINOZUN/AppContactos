@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Gestión de Contactos</string>
+    <string name="app_name">AGENDA</string>
     <string name="app_logo">Logo de la aplicación</string>
     <string name="register_icon">Icono de registro</string>
     <string name="user_profile">Perfil de usuario</string>

@@ -52,7 +52,7 @@ class VerContactosActivity : AppCompatActivity() {
 
         // Configurar RecyclerView
         recyclerView.layoutManager = LinearLayoutManager(this)
-        adapter = ContactoAdapter(contactosList)
+        adapter = ContactoAdapter(contactosList, this)
         recyclerView.adapter = adapter
 
         // Configurar botones

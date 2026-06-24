@@ -2,12 +2,14 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardContacto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
     app:cardUseCompatPadding="true"
-    android:layout_margin="8dp"
+    app:cardBackgroundColor="@color/color_surface"
+    android:layout_margin="10dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?android:attr/selectableItemBackground">
@@ -23,9 +25,9 @@
             android:id="@+id/ivFotoContacto"
             android:layout_width="60dp"
             android:layout_height="60dp"
-            android:src="@drawable/ic_default_contact"
+            android:src="@drawable/ic_user"
             app:civ_border_width="1dp"
-            app:civ_border_color="@color/divider_color"
+            app:civ_border_color="@color/color_secondary"
             android:layout_marginEnd="16dp"
             android:scaleType="centerCrop"
             android:contentDescription="@string/contact_photo" />
@@ -43,9 +45,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Nombre del Contacto"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/color_on_surface"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
@@ -61,7 +63,7 @@
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_phone_small"
-                    android:tint="@color/text_secondary"
+                    app:tint="@color/color_on_surface"
                     android:layout_marginEnd="4dp" />
 
                 <TextView
@@ -70,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:text="000-000-0000"
                     android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/color_on_surface"
                     android:maxLines="1" />
 
             </LinearLayout>
@@ -87,7 +89,7 @@
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_email_small"
-                    android:tint="@color/text_secondary"
+                    app:tint="@color/color_on_surface"
                     android:layout_marginEnd="4dp" />
 
                 <TextView
@@ -96,36 +98,7 @@
                     android:layout_height="wrap_content"
                     android:text="correo@ejemplo.com"
                     android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
-                    android:maxLines="1"
-                    android:ellipsize="end" />
-
-            </LinearLayout>
-
-            <!-- Dirección (opcional) -->
-            <LinearLayout
-                android:id="@+id/layoutDireccion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="4dp"
-                android:gravity="center_vertical"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:src="@drawable/ic_address_small"
-                    android:tint="@color/text_secondary"
-                    android:layout_marginEnd="4dp" />
-
-                <TextView
-                    android:id="@+id/tvDireccionContacto"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Dirección"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/color_on_surface"
                     android:maxLines="1"
                     android:ellipsize="end" />
 
@@ -133,14 +106,17 @@
 
         </LinearLayout>
 
-        <!-- Indicador de más opciones -->
+        <!-- Botón de opciones con PopupMenu -->
         <ImageView
+            android:id="@+id/ivOpciones"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_more_vert"
-            android:tint="@color/text_secondary"
+            app:tint="@color/color_on_surface"
             android:layout_gravity="center"
-            android:contentDescription="@string/more_options" />
+            android:contentDescription="@string/more_options"
+            android:clickable="true"
+            android:focusable="true" />
 
     </LinearLayout>
 

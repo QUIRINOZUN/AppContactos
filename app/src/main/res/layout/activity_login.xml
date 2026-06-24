@@ -4,71 +4,61 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/background_color"
-    android:gravity="center">
+    android:padding="24dp"
+    android:background="@color/color_background"
+    android:gravity="center_horizontal">
 
-    <!-- Logo de la aplicación -->
-    <ImageView
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@drawable/ic_contact_app"
-        android:layout_marginBottom="30dp"
-        android:contentDescription="@string/app_logo" />
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    <!-- Título de la aplicación -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/app_name"
-        android:textSize="28sp"
+        android:textSize="32sp"
         android:textStyle="bold"
-        android:textColor="@color/primary_color"
-        android:layout_marginBottom="10dp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Gestión de Contactos"
-        android:textSize="16sp"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/color_on_surface"
         android:layout_marginBottom="40dp" />
 
-    <!-- CardView para formulario de login -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="8dp"
-        app:cardBackgroundColor="@color/surface_color"
-        android:layout_marginBottom="24dp">
+        app:cardCornerRadius="24dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="@color/color_surface"
+        android:layout_marginBottom="28dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Iniciar Sesión"
-                android:textSize="20sp"
+                android:text="Bienvenido"
+                android:textSize="28sp"
                 android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="20dp" />
+                android:textColor="@color/color_on_surface"
+                android:layout_marginBottom="32dp" />
 
-            <!-- Campo de usuario -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilUsuario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                app:startIconDrawable="@drawable/ic_user"
-                app:boxStrokeColor="@color/primary_color"
+                android:layout_marginBottom="20dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+
+                app:boxStrokeWidth="0dp"
+                app:boxBackgroundColor="@color/color_background_input"
                 app:endIconMode="clear_text"
-                app:hintEnabled="false">
+                app:hintEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etUsuario"
@@ -77,21 +67,22 @@
                     android:hint="Usuario"
                     android:inputType="text"
                     android:maxLines="1"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_hint" />
+                    android:textColor="@color/color_on_surface"
+                    android:textColorHint="@color/color_on_on_surface_variant"
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:drawableStart="@drawable/ic_user" android:drawableTint="@color/color_primary" android:drawablePadding="12dp" /> </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Campo de contraseña -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                app:startIconDrawable="@drawable/ic_password"
-                app:boxStrokeColor="@color/primary_color"
+                android:layout_marginBottom="8dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+
+                app:boxStrokeWidth="0dp"
+                app:boxBackgroundColor="@color/color_background_input"
                 app:endIconMode="password_toggle"
-                app:hintEnabled="false">
+                app:hintEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
@@ -100,38 +91,37 @@
                     android:hint="Contraseña"
                     android:inputType="textPassword"
                     android:maxLines="1"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_hint" />
+                    android:textColor="@color/color_on_surface"
+                    android:textColorHint="@color/color_on_on_surface_variant"
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:drawableStart="@drawable/ic_password" android:drawableTint="@color/color_primary" android:drawablePadding="12dp" /> </com.google.android.material.textfield.TextInputLayout>
 
         </LinearLayout>
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Botón de inicio de sesión -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Iniciar Sesión"
-        android:textSize="16sp"
+        android:layout_height="64dp"
+        android:text="Acceder"
+        android:textSize="18sp"
         android:textAllCaps="false"
-        android:layout_marginBottom="16dp"
-        app:cornerRadius="12dp"
-        app:backgroundTint="@color/primary_color"
-        app:icon="@drawable/ic_login"
-        app:iconGravity="textStart"
-        app:iconPadding="8dp" />
+        android:layout_marginBottom="24dp"
+        app:cornerRadius="32dp"
+        app:backgroundTint="@color/color_primary"
 
-    <!-- Enlace para registrarse -->
+        app:iconTint="@color/color_on_primary"
+        app:iconGravity="textStart"
+        app:iconPadding="10dp" />
+
     <TextView
         android:id="@+id/tvRegistrarse"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="¿No tienes cuenta? Regístrate"
-        android:textColor="@color/primary_color"
-        android:textSize="14sp"
+        android:textColor="@color/color_primary"
+        android:textSize="15sp"
         android:textStyle="bold"
         android:padding="12dp"
         android:drawablePadding="8dp"
@@ -140,13 +130,9 @@
         android:focusable="true"
         android:background="?attr/selectableItemBackground" />
 
-    <!-- Versión de la app -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="v1.0"
-        android:textSize="12sp"
-        android:textColor="@color/text_hint"
-        android:layout_marginTop="40dp" />
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
 </LinearLayout>

@@ -4,13 +4,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color">
+    android:background="@color/color_background"
+    >
 
     <!-- AppBar -->
     <com.google.android.material.appbar.AppBarLayout
+        android:padding="4dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:elevation="4dp">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -20,9 +21,22 @@
             app:title="Mis Contactos"
             app:titleTextColor="@android:color/white"
             app:navigationIcon="@drawable/ic_arrow_back"
-            app:backgroundTint="@color/primary_color" />
+            app:backgroundTint="@color/color_primary" />
 
     </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Botón flotante para agregar contacto - AHORA EN LA PARTE SUPERIOR -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAgregar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/color_primary"
+        app:tint="@android:color/white"
+        app:layout_anchor="@id/toolbar"
+        app:layout_anchorGravity="top|right|end"
+        app:elevation="8dp" />
 
     <!-- RecyclerView para lista de contactos -->
     <androidx.recyclerview.widget.RecyclerView
@@ -48,7 +62,7 @@
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:src="@drawable/ic_empty_contacts"
-            android:tint="@color/text_secondary"
+            app:tint="@color/color_on_surface"
             android:layout_marginBottom="24dp"
             android:contentDescription="@string/empty_contacts" />
 
@@ -58,7 +72,7 @@
             android:text="No hay contactos"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/color_on_surface"
             android:layout_marginBottom="8dp" />
 
         <TextView
@@ -66,7 +80,7 @@
             android:layout_height="wrap_content"
             android:text="Agrega tu primer contacto"
             android:textSize="14sp"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/color_on_surface"
             android:layout_marginBottom="24dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -74,24 +88,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Agregar Contacto"
-            app:cornerRadius="8dp"
+            app:cornerRadius="16dp"
             app:icon="@drawable/ic_add_contact"
-            app:iconGravity="textStart" />
+            app:iconGravity="textStart"
+            app:backgroundTint="@color/color_primary"
+            app:iconTint="@android:color/white" />
 
     </LinearLayout>
-
-    <!-- Botón flotante para agregar contacto -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAgregar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="@color/primary_color"
-        app:tint="@android:color/white"
-        app:layout_anchor="@id/recyclerView"
-        app:layout_anchorGravity="bottom|right|end"
-        app:elevation="8dp" />
 
     <!-- ProgressBar para carga -->
     <ProgressBar
